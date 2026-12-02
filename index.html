@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IGKnights Media — Performance Marketing</title>
+  <meta name="description" content="Performance marketing and affiliate solutions built around measurable outcomes." />
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --bg: #10080d;
+      --panel: #1b0d15;
+      --panel-light: #25121c;
+      --rose: #f18aa9;
+      --rose-light: #ffd4df;
+      --text: #fff7fa;
+      --muted: #bdaab3;
+      --line: rgba(255, 214, 228, .13);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      width: min(1160px, calc(100% - 40px));
+      margin: auto;
+    }
+
+    .top-glow {
+      position: absolute;
+      top: -240px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 850px;
+      height: 650px;
+      background: radial-gradient(ellipse, rgba(150, 35, 78, .3), transparent 68%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    header {
+      height: 86px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: Manrope, sans-serif;
+      font-weight: 800;
+      letter-spacing: -.5px;
+      font-size: 19px;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #f5a4ba, #a32e5a);
+      color: #1b0b13;
+      font-weight: 900;
+      box-shadow: 0 0 28px rgba(241, 138, 169, .22);
+    }
+
+    nav { display: flex; align-items: center; gap: 30px; }
+    nav a { color: var(--muted); font-size: 13px; transition: color .2s; }
+    nav a:hover { color: var(--text); }
+
+    .nav-cta, .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border-radius: 999px;
+      padding: 12px 19px;
+      background: var(--rose);
+      color: #210b14;
+      font-size: 13px;
+      font-weight: 700;
+      transition: transform .2s, background .2s;
+    }
+
+    .nav-cta:hover, .button:hover {
+      transform: translateY(-2px);
+      background: var(--rose-light);
+    }
+
+    .hero {
+      min-height: 660px;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      align-items: center;
+      gap: 55px;
+      padding: 85px 0 95px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.025);
+      color: var(--rose-light);
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-size: 11px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+    }
+
+    .eyebrow span {
+      width: 6px;
+      height: 6px;
+      background: var(--rose);
+      border-radius: 50%;
+      box-shadow: 0 0 12px var(--rose);
+    }
+
+    h1, h2, h3 { font-family: Manrope, sans-serif; line-height: 1.12; }
+
+    h1 {
+      max-width: 680px;
+      margin: 25px 0;
+      font-size: clamp(42px, 5.6vw, 72px);
+      letter-spacing: -3.5px;
+    }
+
+    h1 em {
+      color: var(--rose);
+      font-style: normal;
+    }
+
+    .hero-copy {
+      max-width: 540px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 32px;
+    }
+
+    .text-link {
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .text-link span { color: var(--rose); margin-left: 6px; }
+
+    .hero-note {
+      margin-top: 48px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #9d8791;
+      font-size: 12px;
+    }
+
+    .note-line { width: 32px; height: 1px; background: #8c3c5b; }
+
+    .visual {
+      min-height: 460px;
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+
+    .orb {
+      position: absolute;
+      width: 350px;
+      height: 350px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #a84268, #50172f 48%, #1b0c15 72%);
+      filter: drop-shadow(0 0 65px rgba(174, 49, 94, .18));
+      opacity: .9;
+    }
+
+    .orbit {
+      position: absolute;
+      width: 440px;
+      height: 440px;
+      border: 1px solid rgba(241, 138, 169, .16);
+      border-radius: 50%;
+      transform: rotate(-25deg) scaleY(.72);
+    }
+
+    .orbit.two {
+      width: 520px;
+      height: 520px;
+      transform: rotate(35deg) scaleY(.72);
+      border-color: rgba(241, 138, 169, .09);
+    }
+
+    .floating-card {
+      position: absolute;
+      width: min(290px, 80%);
+      padding: 22px;
+      border: 1px solid rgba(255, 214, 228, .18);
+      border-radius: 20px;
+      background: rgba(28, 13, 21, .84);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 24px 80px rgba(0,0,0,.35);
+    }
+
+    .floating-card.top { top: 48px; right: 0; }
+    .floating-card.bottom { bottom: 42px; left: 0; }
+
+    .card-label {
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .card-title {
+      margin-top: 9px;
+      font-family: Manrope, sans-serif;
+      font-size: 23px;
+      font-weight: 800;
+    }
+
+    .mini-bars {
+      display: flex;
+      align-items: end;
+      gap: 7px;
+      height: 48px;
+      margin-top: 16px;
+    }
+
+    .mini-bars i {
+      flex: 1;
+      display: block;
+      border-radius: 5px 5px 2px 2px;
+      background: linear-gradient(to top, #8b2b50, #f18aa9);
+    }
+
+    .mini-bars i:nth-child(1) { height: 35%; }
+    .mini-bars i:nth-child(2) { height: 55%; }
+    .mini-bars i:nth-child(3) { height: 43%; }
+    .mini-bars i:nth-child(4) { height: 78%; }
+    .mini-bars i:nth-child(5) { height: 63%; }
+    .mini-bars i:nth-child(6) { height: 100%; }
+
+    .card-bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 15px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .card-bottom strong { color: var(--rose-light); }
+
+    .section {
+      padding: 100px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 30px;
+      margin-bottom: 42px;
+    }
+
+    .section-kicker {
+      color: var(--rose);
+      font-size: 11px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+    }
+
+    h2 {
+      max-width: 620px;
+      font-size: clamp(32px, 4vw, 48px);
+      letter-spacing: -2px;
+    }
+
+    .section-intro {
+      max-width: 360px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+
+    .service {
+      min-height: 250px;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(255,255,255,.035), rgba(255,255,255,.008));
+      transition: transform .25s, border-color .25s;
+    }
+
+    .service:hover {
+      transform: translateY(-5px);
+      border-color: rgba(241, 138, 169, .45);
+    }
+
+    .service-number {
+      color: var(--rose);
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+
+    .service h3 { margin: 30px 0 12px; font-size: 22px; }
+    .service p { color: var(--muted); font-size: 13px; line-height: 1.8; }
+
+    .models {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 30px;
+    }
+
+    .model {
+      padding: 10px 16px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: #e8cbd5;
+      font-size: 12px;
+      background: rgba(255,255,255,.025);
+    }
+
+    .cta-panel {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      padding: 55px;
+      border: 1px solid rgba(241, 138, 169, .22);
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at 85% 10%, rgba(177, 48, 94, .24), transparent 35%),
+        linear-gradient(120deg, #21101a, #170b12);
+    }
+
+    .cta-panel h2 { max-width: 620px; }
+    .cta-panel p { margin-top: 15px; color: var(--muted); font-size: 14px; }
+
+    footer {
+      padding: 28px 0;
+      border-top: 1px solid var(--line);
+      color: #9d8791;
+      font-size: 12px;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a:hover { color: var(--rose-light); }
+
+    @media (max-width: 850px) {
+      .hero { grid-template-columns: 1fr; padding: 70px 0; }
+      .visual { min-height: 430px; }
+      .section-head { align-items: start; flex-direction: column; }
+      .service-grid { grid-template-columns: 1fr 1fr; }
+      .cta-panel { align-items: start; flex-direction: column; padding: 38px; }
+    }
+
+    @media (max-width: 560px) {
+      .wrap { width: min(100% - 28px, 1160px); }
+      header { height: 72px; }
+      nav a:not(.nav-cta) { display: none; }
+      .brand { font-size: 16px; }
+      .nav-cta { padding: 10px 14px; font-size: 12px; }
+      h1 { letter-spacing: -2px; }
+      .hero { gap: 25px; }
+      .visual { min-height: 360px; }
+      .orb { width: 260px; height: 260px; }
+      .orbit { width: 330px; height: 330px; }
+      .orbit.two { width: 390px; height: 390px; }
+      .floating-card { padding: 17px; width: 230px; }
+      .floating-card.top { top: 25px; }
+      .floating-card.bottom { bottom: 25px; }
+      .section { padding: 72px 0; }
+      .service-grid { grid-template-columns: 1fr; }
+      .service { min-height: auto; }
+      .service h3 { margin-top: 20px; }
+      .cta-panel { padding: 28px; }
+      .footer-inner { align-items: start; flex-direction: column; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="top-glow"></div>
+
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#" aria-label="IGKnights Media home">
+        <span class="brand-mark">K</span>
+        <span>IGKnights <span style="color:var(--rose)">Media</span></span>
+      </a>
+
+      <nav>
+        <a href="#services">What we do</a>
+        <a href="#models">Campaign models</a>
+        <a class="nav-cta" href="https://igknightsmedia.com/d2c/website">Let’s talk <span>↗</span></a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <div class="eyebrow"><span></span> Performance marketing · Since 2018</div>
+
+          <h1>Make every<br />campaign count<span style="color:var(--rose)">.</span></h1>
+
+          <p class="hero-copy">
+            We help brands and partners turn digital attention into measurable action
+            through performance marketing and affiliate solutions.
+          </p>
+
+          <div class="hero-actions">
+            <a class="button" href="https://igknightsmedia.com/d2c/website">Start a conversation <span>↗</span></a>
+            <a class="text-link" href="#services">Explore our approach <span>↓</span></a>
+          </div>
+
+          <div class="hero-note">
+            <span class="note-line"></span>
+            Built for outcomes. Focused on performance.
+          </div>
+        </div>
+
+        <div class="visual" aria-label="Abstract performance dashboard illustration">
+          <div class="orb"></div>
+          <div class="orbit"></div>
+          <div class="orbit two"></div>
+
+          <div class="floating-card top">
+            <div class="card-label">Campaign focus</div>
+            <div class="card-title">Performance first.</div>
+            <div class="mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="card-bottom"><span>Data-led decisions</span><strong>↗</strong></div>
+          </div>
+
+          <div class="floating-card bottom">
+            <div class="card-label">Our approach</div>
+            <div class="card-title">Right action.<br />Real value.</div>
+            <div class="card-bottom"><span>Strategy → execution</span><strong>01 / 02</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="services">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">What we do</div>
+            <h2>Marketing built around the action that matters.</h2>
+          </div>
+          <p class="section-intro">
+            A focused approach to connecting campaigns, partners and audiences
+            around meaningful business outcomes.
+          </p>
+        </div>
+
+        <div class="service-grid">
+          <article class="service">
+            <div class="service-number">01 / PERFORMANCE</div>
+            <h3>Performance marketing</h3>
+            <p>Campaigns designed around clear objectives, measurable actions and continuous optimization.</p>
+          </article>
+
+          <article class="service">
+            <div class="service-number">02 / PARTNERSHIPS</div>
+            <h3>Affiliate solutions</h3>
+            <p>Partner-led growth that connects brands with audiences through outcome-focused campaigns.</p>
+          </article>
+
+          <article class="service">
+            <div class="service-number">03 / EXECUTION</div>
+            <h3>Campaign delivery</h3>
+            <p>Flexible campaign models aligned to the goals and requirements of each campaign.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="models">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Campaign models</div>
+            <h2>Choose the outcome.<br />We’ll align the model.</h2>
+          </div>
+          <p class="section-intro">
+            Multiple campaign structures to support different business objectives.
+          </p>
+        </div>
+
+        <div class="models">
+          <span class="model">CPI</span>
+          <span class="model">CPA</span>
+          <span class="model">CPR</span>
+          <span class="model">CPS</span>
+          <span class="model">CPO</span>
+          <span class="model">CPD</span>
+          <span class="model">Hybrid</span>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="cta-panel">
+          <div>
+            <div class="section-kicker">Let’s build what’s next</div>
+            <h2>Have a campaign in mind?</h2>
+            <p>Tell us what you’re working toward. Let’s explore the right approach together.</p>
+          </div>
+          <a class="button" href="https://igknightsmedia.com/d2c/website">Connect with IGKnights <span>↗</span></a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <span>© <span id="year"></span> IGKnights Media. All rights reserved.</span>
+        <div class="footer-links">
+          <a href="https://igknightsmedia.com/d2c/website">Website</a>
+          <a href="https://www.linkedin.com/company/igknight-digital/about/">LinkedIn</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
